@@ -1,0 +1,278 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    
+    /* حل مشكلة تمدد الخلفية: نضمن أخذ كامل مساحة الشاشة الحقيقية */
+    min-height: 100vh;
+    width: 100vw;
+    max-width: 100%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    
+    /* دمج الشبكة الطبية وألوان الخلفية في خاصية واحدة على شكل طبقات */
+    background: 
+        linear-gradient(rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+        linear-gradient(135deg, #a5f3fc, #ccfbf1, #e0e7ff);
+    
+    /* تحديد حجم كل طبقة بالترتيب */
+    background-size: 30px 30px, 30px 30px, 100% 100%;
+    
+    position: relative;
+    overflow-x: hidden; /* لمنع ظهور أي شريط تمرير أفقي بسبب حركة النبض */
+}
+
+/* حركة النبض باللون الأبيض المضيء خلف المحتوى */
+body::before {
+    content: "";
+    position: fixed; /* التثبيت هنا يمنع العنصر من الانكماش مع الـ body */
+    top: 0;
+    left: 0;
+    width: 300%; /* زيادة العرض لتوفير مساحة حركة كافية على الشاشات الصغيرة */
+    height: 100%;
+    opacity: 0.6; 
+    pointer-events: none;
+    z-index: 0; /* لضمان بقائه خلف محتوى الصفحة والأزرار */
+    
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'%3E%3Cpath d='M0,50 L30,50 L35,35 L40,75 L45,15 L50,65 L55,50 L100,50' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 400px 100%;
+    background-repeat: repeat-x;
+    background-position: center;
+    
+    filter: drop-shadow(0px 0px 6px rgba(255, 255, 255, 0.8));
+    
+    /* تشغيل الأنيميشن لجميع المتصفحات (بما فيها متصفحات آبل سفاري للجوال) */
+    -webkit-animation: medicalPulse 18s linear infinite;
+    animation: medicalPulse 18s linear infinite;
+    
+    /* تنبيه المتصفح لتشغيل الأنيميشن عبر كارت الشاشة مباشرة لتحسين الأداء */
+    will-change: transform;
+}
+
+/* أنيميشن حركة النبض المطور باستخدام translate3d */
+@keyframes medicalPulse {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-33.33%, 0, 0); /* متناسق مع العرض الجديد 300% لحركة ناعمة ومستمرة */
+    }
+}
+
+@-webkit-keyframes medicalPulse {
+    0% {
+        -webkit-transform: translate3d(0, 0, 0);
+    }
+    100% {
+        -webkit-transform: translate3d(-33.33%, 0, 0);
+    }
+}
+
+/* زر تبديل اللغة */
+.lang-switch {
+    position: absolute; 
+    top: 20px; 
+    z-index: 10;
+}
+
+html[dir="rtl"] .lang-switch { left: 20px; }
+html[dir="ltr"] .lang-switch { right: 20px; }
+
+.lang-switch a {
+    text-decoration: none; 
+    color: #1967d2; 
+    font-weight: bold; 
+    margin: 0 10px;
+}
+
+/* عنوان مستشفى شراف العام */
+h1 { 
+    color: #1565c0; 
+    font-size: 28px; 
+    margin: 10px 0; 
+    font-weight: 700; 
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* الكرت الأبيض (الحاوية) */
+.card, .container {
+    position: relative; /* تفعيل نظام الطبقات للعنصر */
+    z-index: 1;         /* رفع الحاوية لتكون فوق النبض الأبيض */
+    
+    width: 90%;
+    max-width: 600px;
+    background: #ffffff; 
+    border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px; 
+    text-align: center;
+    margin: 20px auto;
+}
+
+.icon-box { margin-bottom: 15px; }
+
+.subtitle { color: #666666; font-size: 14px; margin: 0 0 30px 0; text-align: center; }
+
+/* حاوية الأزرار وتجاوبها */
+.btn-container { 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+    width: 100%;
+}
+
+.btn {
+    flex: 1; 
+    background-color: #1976d2; 
+    color: #ffffff; 
+    padding: 12px 20px;
+    font-size: 14px; 
+    font-weight: 600; 
+    border: none; 
+    border-radius: 8px;
+    text-decoration: none; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2); 
+    transition: all 0.2s;
+}
+
+.btn:hover { background-color: #115293; transform: translateY(-1px); }
+.btn-icon { margin: 0 8px; font-size: 16px; }
+
+/* الفوتر أسفل الصفحة */
+.portal-footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #555;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* لتنسيق الأزرار عند فتحها على شاشات الجوال الصغيرة جداً */
+@media (max-width: 500px) {
+    body {
+        padding-top: 60px;
+    }
+    .card {
+        padding: 30px 15px;
+    }
+    .btn-container {
+        flex-direction: column; /* جعل الأزرار رأسية على الشاشات الضيقة للغاية لتجنب انضغاط النص */
+        gap: 10px;
+    }
+    .btn {
+        width: 100%;
+    }
+}
+
+/* بقية التنسيقات الخاصة بالنماذج والجداول */
+.logo {
+    text-align: center;
+    font-size: 70px;
+    margin-bottom: 10px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.menu a {
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background: #0d47a1;
+    transform: scale(1.03);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #1976d2;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+tr:hover {
+    background: #e3f2fd;
+}
+
+
+/* إذا كان الكرت يحتوي على جدول، اجعله عريضاً ومناسباً لعرض البيانات */
+.card:has(table), .container:has(table) {
+    max-width: 1000px; /* زيادة العرض الأقصى ليتسع للجدول بالكامل */
+    width: 95%;        /* استغلال مساحة الشاشة بشكل أفضل */
+}
+
+/* لمنع خروج الجدول عن الكرت على شاشات الأجهزة الصغيرة والمتوسطة */
+.card table, .container table {
+    width: 100%;
+    table-layout: auto; /* يتيح للمتصفح توزيع عرض الأعمدة بمرونة */
+}
+
+/* تنسيق إضافي لعمود العمليات (Actions) لمنع انضغاط النصوص */
+td:last-child {
+    white-space: nowrap; /* يمنع نزول أزرار Edit و Delete تحت بعضها وتداخلها */
+}
